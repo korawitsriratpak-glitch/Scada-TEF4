@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SCADA Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+      margin: 20px;
+    }
+
+    .machine {
+      position: relative;
+      display: inline-block;
+    }
+
+    .machine img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .sensor {
+      position: absolute;
+      background: #00ff88;
+      color: black;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    #pressure {
+      top: 150px;
+      left: 200px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>SCADA Dashboard</h1>
+
+<select id="machineSelect">
+  <option value="Piller1">Piller1</option>
+</select>
+
+<div class="machine">
+  <img src="https://github.com/korawitsriratpak-glitch/scada-api/blob/main/1000013828.jpg?raw=true">
+
+  <div class="sensor" id="pressure">
+    Pressure: <span id="pressureValue">--</span> bar
+  </div>
+</div>
+
+<script>
+async function loadData() {
+  let res = await fetch("https://scada-api-nyrm.onrender.com/data");
+  let data = await res.json();
+
+  let machine = document.getElementById("machineSelect").value;
+
+  if (data[machine]) {
+    document.getElementById("pressureValue").innerText =
+      data[machine].pressure;
+      console.log(data);
+      console.log(machine);
+  }
+}
+loadData();
+setInterval(loadData, 2000);
+</script>
+
+</body>
+</html>
